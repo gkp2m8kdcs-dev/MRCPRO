@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>MRCPRO — Markup & Margin Studio for iPhone</title>
+  <meta name="description" content="MRCPRO is a privacy-first iPhone studio for pricing, markup, margin, quotes and product costing. Built for freelancers and small businesses." />
+  <meta name="theme-color" content="#090D1A" />
+  <meta property="og:title" content="MRCPRO — Markup & Margin Studio" />
+  <meta property="og:description" content="Price smarter. Quote faster. Built privacy-first for iPhone." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=minimalist%20gold%20letter%20M%20logo%20on%20dark%20navy%20background%2C%20premium%20monogram&image_size=square" />
+  <style>
+    :root{
+      --bg-top:#090D1A;
+      --bg-bottom:#11182C;
+      --card:#141B2F;
+      --card-elevated:#1B233A;
+      --field:#0B101F;
+      --border:rgba(255,255,255,.07);
+      --gold:#E9C47E;
+      --gold-light:#F4D8A3;
+      --gold-dark:#CA9B4A;
+      --teal:#5FD3C6;
+      --slate:#586D98;
+      --text:#F5F1E8;
+      --text-dim:#89929B;
+      --on-gold:#291F0F;
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg,var(--bg-top),var(--bg-bottom));
+      line-height:1.55;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+      overflow-x:hidden;
+    }
+    a{color:var(--gold);text-decoration:none}
+    a:hover{color:var(--gold-light)}
+    img{max-width:100%;display:block}
+
+    /* Background glow */
+    .bg-glow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+    .bg-glow::before,.bg-glow::after{
+      content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;
+    }
+    .bg-glow::before{
+      width:60vw;height:60vw;top:-20vw;right:-10vw;
+      background:radial-gradient(circle,rgba(233,196,126,.18),transparent 60%);
+    }
+    .bg-glow::after{
+      width:65vw;height:65vw;bottom:-25vw;left:-20vw;
+      background:radial-gradient(circle,rgba(95,211,198,.10),transparent 60%);
+    }
+
+    .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+
+    /* Nav */
+    nav.top{
+      position:sticky;top:0;z-index:30;
+      backdrop-filter:saturate(140%) blur(18px);
+      -webkit-backdrop-filter:saturate(140%) blur(18px);
+      background:rgba(9,13,26,.7);
+      border-bottom:1px solid var(--border);
+    }
+    nav.top .inner{
+      display:flex;align-items:center;justify-content:space-between;
+      height:64px;
+    }
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+    .brand .dot{
+      width:30px;height:30px;border-radius:9px;
+      background:linear-gradient(135deg,var(--gold-light),var(--gold-dark));
+      box-shadow:0 6px 22px rgba(233,196,126,.35);
+      display:grid;place-items:center;color:var(--on-gold);font-weight:900;
+    }
+    .brand b{font-size:18px}
+    .nav-links{display:flex;gap:22px}
+    .nav-links a{color:var(--text-dim);font-size:14px;font-weight:500}
+    .nav-links a:hover{color:var(--text)}
+    .cta{
+      background:linear-gradient(135deg,var(--gold-light),var(--gold-dark));
+      color:var(--on-gold);font-weight:700;font-size:13px;
+      padding:10px 16px;border-radius:999px;
+      box-shadow:0 10px 30px rgba(233,196,126,.25);
+    }
+    .cta:hover{color:var(--on-gold)}
+
+    /* Hero */
+    .hero{padding:96px 0 56px;text-align:center;position:relative}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      color:var(--gold);font-size:11px;letter-spacing:2.6px;font-weight:700;
+      background:rgba(233,196,126,.10);border:1px solid rgba(233,196,126,.35);
+      padding:6px 12px;border-radius:999px;
+    }
+    .hero h1{
+      font-size:clamp(40px,6vw,72px);line-height:1.05;margin:18px 0 14px;
+      font-weight:800;letter-spacing:-.02em;
+    }
+    .hero h1 .gold{
+      background:linear-gradient(135deg,var(--gold-light),var(--gold-dark));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .hero p.lead{
+      color:var(--text-dim);font-size:clamp(16px,1.6vw,19px);
+      max-width:640px;margin:0 auto 28px;
+    }
+    .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:13px 22px;border-radius:14px;font-weight:700;font-size:14px;
+      border:1px solid transparent;cursor:pointer;transition:transform .15s ease, box-shadow .2s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{
+      background:linear-gradient(135deg,var(--gold-light),var(--gold-dark));
+      color:var(--on-gold);
+      box-shadow:0 14px 40px rgba(233,196,126,.30);
+    }
+    .btn-ghost{
+      background:rgba(255,255,255,.04);color:var(--text);
+      border-color:var(--border);
+    }
+    .badges{display:flex;justify-content:center;gap:18px;margin-top:34px;color:var(--text-dim);font-size:12px}
+    .badges span{display:inline-flex;align-items:center;gap:6px}
+
+    /* Phone mockup */
+    .phone-row{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;margin-top:64px}
+    @media (max-width:860px){.phone-row{grid-template-columns:1fr;gap:32px}}
+    .phone{
+      width:280px;height:560px;margin:0 auto;
+      border-radius:46px;
+      background:linear-gradient(160deg,#0f1530,#0a1024);
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:0 40px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04);
+      padding:14px;position:relative;
+    }
+    .phone::before{
+      content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);
+      width:96px;height:24px;border-radius:14px;background:#000;z-index:2;
+    }
+    .screen{
+      width:100%;height:100%;border-radius:34px;overflow:hidden;
+      background:linear-gradient(180deg,#0a1024,#0e1530);
+      position:relative;
+    }
+    .statusbar{
+      height:30px;display:flex;align-items:center;justify-content:space-between;
+      padding:0 22px;color:var(--text);font-size:11px;font-weight:600;
+    }
+    .screen .app{
+      padding:14px 14px 18px;color:var(--text);height:calc(100% - 30px);display:flex;flex-direction:column;gap:10px;
+    }
+    .row{display:flex;align-items:center;justify-content:space-between}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:1px}
+    .pill.gold{color:var(--gold);background:rgba(233,196,126,.12);border:1px solid rgba(233,196,126,.35)}
+    .pill.teal{color:var(--teal);background:rgba(95,211,198,.10);border:1px solid rgba(95,211,198,.35)}
+    .card-mini{
+      background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;
+    }
+    .label{color:var(--text-dim);font-size:10px;letter-spacing:1.4px;font-weight:700;text-transform:uppercase}
+    .value{color:var(--gold);font-weight:800;font-size:18px;letter-spacing:-.01em}
+    .value.teal{color:var(--teal)}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .hero-side h3{font-size:24px;margin:0 0 12px;line-height:1.2}
+    .hero-side p{color:var(--text-dim);margin:0 0 18px}
+    .checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+    .checklist li{display:flex;align-items:flex-start;gap:10px;color:var(--text)}
+    .checklist li::before{
+      content:"";flex:0 0 18px;height:18px;border-radius:50%;margin-top:3px;
+      background:rgba(95,211,198,.14);border:1px solid rgba(95,211,198,.45);
+      background-image:linear-gradient(135deg,transparent 40%,var(--teal) 40%,var(--teal) 55%,transparent 55%);
+    }
+
+    /* Sections */
+    section{padding:80px 0}
+    h2.section{font-size:clamp(28px,3.5vw,42px);margin:0 0 14px;line-height:1.15;letter-spacing:-.02em}
+    .section-lead{color:var(--text-dim);max-width:620px;margin:0 auto 36px;text-align:center;font-size:16px}
+    .center{text-align:center}
+
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width:860px){.features{grid-template-columns:1fr 1fr}}
+    @media (max-width:560px){.features{grid-template-columns:1fr}}
+    .feat{
+      background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+      padding:22px;transition:transform .2s ease, border-color .2s ease;
+    }
+    .feat:hover{transform:translateY(-3px);border-color:rgba(233,196,126,.35)}
+    .feat .icon{
+      width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+      background:rgba(233,196,126,.12);border:1px solid rgba(233,196,126,.35);color:var(--gold);
+      font-size:22px;margin-bottom:14px;
+    }
+    .feat h4{margin:0 0 6px;font-size:17px}
+    .feat p{margin:0;color:var(--text-dim);font-size:13.5px;line-height:1.55}
+
+    /* Showcase */
+    .showcase{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    @media (max-width:860px){.showcase{grid-template-columns:1fr}}
+    .shot{
+      background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+      padding:22px;overflow:hidden;
+    }
+    .shot h4{margin:0 0 10px;font-size:18px}
+    .shot .desc{color:var(--text-dim);font-size:14px;margin:0 0 18px}
+    .shot .visual{
+      border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#0a1024;
+      aspect-ratio:16/10;
+    }
+    .shot .visual img{width:100%;height:100%;object-fit:cover}
+
+    /* Quote */
+    .quote-card{
+      background:linear-gradient(135deg,rgba(233,196,126,.14),var(--card));
+      border:1px solid rgba(233,196,126,.40);border-radius:var(--radius);
+      padding:30px;text-align:center;box-shadow:0 20px 50px rgba(233,196,126,.10);
+    }
+    .quote-card p{margin:0 0 14px;font-size:18px;color:var(--text)}
+    .quote-card cite{font-style:normal;color:var(--gold);font-weight:700;font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
+
+    /* Pricing / free */
+    .pricing{
+      background:var(--card);border:1px solid var(--border);border-radius:28px;
+      padding:34px;text-align:center;max-width:560px;margin:0 auto;
+    }
+    .pricing .price{font-size:54px;font-weight:800;color:var(--gold);letter-spacing:-.02em}
+    .pricing .price small{font-size:18px;color:var(--text-dim);font-weight:600}
+    .pricing ul{list-style:none;padding:0;margin:22px auto;display:grid;gap:10px;max-width:340px;text-align:left}
+    .pricing li{color:var(--text-dim);font-size:14px;display:flex;gap:10px;align-items:flex-start}
+    .pricing li::before{content:"✓";color:var(--teal);font-weight:800}
+
+    /* CTA */
+    .cta-band{
+      background:linear-gradient(135deg,rgba(233,196,126,.16),rgba(95,211,198,.06));
+      border:1px solid rgba(233,196,126,.35);border-radius:28px;
+      padding:48px 28px;text-align:center;
+    }
+    .cta-band h2{margin:0 0 10px;font-size:clamp(26px,3.2vw,36px)}
+    .cta-band p{color:var(--text-dim);margin:0 0 22px}
+
+    /* Footer */
+    footer{padding:40px 0 60px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+    footer .row2{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+    footer .links{display:flex;gap:18px;flex-wrap:wrap}
+    footer a{color:var(--text-dim)}
+    footer a:hover{color:var(--text)}
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <!-- Nav -->
+  <nav class="top">
+    <div class="wrap inner">
+      <a class="brand" href="index.html" aria-label="MRCPRO home">
+        <span class="dot">M</span>
+        <b>MRCPRO</b>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#privacy">Privacy</a>
+        <a href="support.html">Support</a>
+      </div>
+      <a class="cta" href="#download">Get the App</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="wrap hero">
+    <span class="eyebrow">● MARKUP &amp; MARGIN STUDIO</span>
+    <h1>Price smarter.<br/><span class="gold">Quote faster.</span></h1>
+    <p class="lead">MRCPRO is a privacy-first iPhone studio for pricing, markup, margin, quotes and product costing. Built for freelancers, makers, resellers and small businesses who want clean numbers without the spreadsheets.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#download">Download on the App Store</a>
+      <a class="btn btn-ghost" href="#features">Explore features</a>
+    </div>
+    <div class="badges">
+      <span>● iPhone · iOS 16+</span>
+      <span>● Offline-first</span>
+      <span>● No account required</span>
+    </div>
+
+    <div class="phone-row">
+      <div class="hero-side">
+        <h3>Everything you need to price a product — in your pocket.</h3>
+        <p>From a single cost to a customer-ready quote. MRCPRO gives you a markup ↔ margin converter, target-price solver, product library, quote builder and history — all on-device.</p>
+        <ul class="checklist">
+          <li>Convert markup to margin (and back) in real time</li>
+          <li>Solve the markup you need to hit a target price or margin</li>
+          <li>Compose multi-line quotes with tax and currency</li>
+          <li>Track product costs, history and saved quotes</li>
+        </ul>
+      </div>
+
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span>● ● ●</span>
+          </div>
+          <div class="app">
+            <div class="row">
+              <span class="pill gold">● CALCULATOR</span>
+              <span class="pill teal">USD</span>
+            </div>
+            <div class="card-mini">
+              <div class="label">Cost</div>
+              <div class="value">$240.00</div>
+            </div>
+            <div class="grid2">
+              <div class="card-mini">
+                <div class="label">Markup</div>
+                <div class="value">75.0%</div>
+              </div>
+              <div class="card-mini">
+                <div class="label">Margin</div>
+                <div class="value teal">42.9%</div>
+              </div>
+            </div>
+            <div class="card-mini" style="background:linear-gradient(135deg,rgba(233,196,126,.14),rgba(20,27,47,1));border-color:rgba(233,196,126,.45)">
+              <div class="label">Selling Price</div>
+              <div class="value" style="font-size:26px">$420.00</div>
+            </div>
+            <div class="card-mini">
+              <div class="label">Profit</div>
+              <div class="value teal">+$180.00</div>
+            </div>
+            <div class="card-mini">
+              <div class="label">Target $499 → Solve Markup</div>
+              <div class="value" style="font-size:15px">Required: 107.9% markup</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">● FEATURES</span>
+        <h2 class="section">Built for the way you actually price.</h2>
+        <p class="section-lead">Six focused tools that work together. No clutter, no upsells, no accounts — just clean numbers.</p>
+      </div>
+
+      <div class="features">
+        <div class="feat">
+          <div class="icon">∑</div>
+          <h4>Calculator</h4>
+          <p>Cost, markup, margin, profit, selling price. Switch between modes and watch every related number update live.</p>
+        </div>
+        <div class="feat">
+          <div class="icon">⇄</div>
+          <h4>Markup ↔ Margin</h4>
+          <p>A bidirectional converter that explains the relationship in plain English — no more confusing the two.</p>
+        </div>
+        <div class="feat">
+          <div class="icon">◎</div>
+          <h4>Target Solver</h4>
+          <p>Pick a target price or margin — MRCPRO solves the exact markup required to hit it.</p>
+        </div>
+        <div class="feat">
+          <div class="icon">▦</div>
+          <h4>Product Library</h4>
+          <p>Save products with cost, unit, category and notes. Re-use them across unlimited quotes.</p>
+        </div>
+        <div class="feat">
+          <div class="icon">✎</div>
+          <h4>Quote Builder</h4>
+          <p>Compose multi-line quotes with quantities, line markups, tax and currency. Email-ready PDF output.</p>
+        </div>
+        <div class="feat">
+          <div class="icon">⌘</div>
+          <h4>History</h4>
+          <p>Every quote is saved locally. Filter by date, customer or amount and re-issue in one tap.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow -->
+  <section id="workflow" style="padding-top:20px">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">● WORKFLOW</span>
+        <h2 class="section">From a cost to a customer-ready quote.</h2>
+      </div>
+
+      <div class="showcase">
+        <div class="shot">
+          <h4>1 · Set the cost</h4>
+          <p class="desc">Enter the cost of a single unit. Switch between selling-price, markup and margin modes without losing context.</p>
+          <div class="visual">
+            <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=iPhone%20app%20screenshot%20of%20a%20dark%20navy%20markup%20calculator%20with%20champagne%20gold%20accents%2C%20premium%20UI%2C%20cost%20input%20field%2C%20markup%20slider%2C%20selling%20price%20card&image_size=portrait_16_9" alt="MRCPRO calculator screen" />
+          </div>
+        </div>
+        <div class="shot">
+          <h4>2 · Solve a target</h4>
+          <p class="desc">Type a target retail price and MRCPRO shows the markup and margin you need — and the profit you'll make.</p>
+          <div class="visual">
+            <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=iPhone%20app%20screenshot%20of%20a%20target%20price%20solver%2C%20dark%20navy%20background%2C%20gold%20accent%2C%20premium%20fintech%20UI%2C%20required%20markup%20card%20highlighted&image_size=portrait_16_9" alt="Target solver screen" />
+          </div>
+        </div>
+        <div class="shot">
+          <h4>3 · Build a quote</h4>
+          <p class="desc">Pull from your product library, add quantities, adjust line markups and review the totals before you send.</p>
+          <div class="visual">
+            <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=iPhone%20app%20screenshot%20of%20a%20quote%20builder%20with%20line%20items%2C%20dark%20navy%20premium%20UI%2C%20champagne%20gold%20accents%2C%20total%20card%2C%20modern%20typography&image_size=portrait_16_9" alt="Quote builder screen" />
+          </div>
+        </div>
+        <div class="shot">
+          <h4>4 · Track history</h4>
+          <p class="desc">Every quote is saved on-device. Search, duplicate or export — your pricing history stays private to you.</p>
+          <div class="visual">
+            <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=iPhone%20app%20screenshot%20of%20a%20history%20list%20with%20quote%20cards%2C%20dark%20navy%20premium%20UI%2C%20champagne%20gold%20accents%2C%20modern%20typography%2C%20finance%20app&image_size=portrait_16_9" alt="History screen" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section id="privacy">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">● PRIVACY</span>
+        <h2 class="section">Your data, your rules.</h2>
+        <p class="section-lead">MRCPRO is built privacy-first. No accounts. No analytics. No servers. Your products, quotes and history live on your iPhone and nowhere else.</p>
+      </div>
+
+      <div class="features" style="grid-template-columns:repeat(3,1fr)">
+        <div class="feat">
+          <div class="icon">⌬</div>
+          <h4>100% on-device</h4>
+          <p>All your data is stored locally. We never upload, transmit or share it with any remote server.</p>
+        </div>
+        <div class="feat">
+          <div class="icon">⚿</div>
+          <h4>No tracking</h4>
+          <p>No identifiers, no usage analytics, no advertising SDKs. You don't even need an account to use MRCPRO.</p>
+        </div>
+        <div class="feat">
+          <div class="icon">⤓</div>
+          <h4>You own your data</h4>
+          <p>Delete the app and your data is gone. Export anytime. Read the full <a href="privacy.html">Privacy Policy</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="quote-card">
+        <p>“I used to live in spreadsheets for pricing. MRCPRO replaces all of it — and it actually looks beautiful doing it.”</p>
+        <cite>— Early-access user, handmade goods</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="download" style="padding-top:30px">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">● PRICING</span>
+        <h2 class="section">Simple. One purchase.</h2>
+        <p class="section-lead">Pay once, use forever. No subscriptions, no in-app purchases, no upsells.</p>
+      </div>
+
+      <div class="pricing">
+        <div class="price">$4.99<small> · one-time</small></div>
+        <p style="color:var(--text-dim);margin:8px 0 0">Full access on your iPhone. Free updates included.</p>
+        <ul>
+          <li>Unlimited products, quotes and history</li>
+          <li>All calculators, converters and solvers</li>
+          <li>12 display currencies · PDF quote export</li>
+          <li>Offline · on-device · no account</li>
+        </ul>
+        <a class="btn btn-primary" href="#">Download on the App Store</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band">
+        <span class="eyebrow">● READY</span>
+        <h2>Stop guessing. Start pricing with confidence.</h2>
+        <p>MRCPRO turns cost, markup, margin and target prices into clear answers — in seconds.</p>
+        <a class="btn btn-primary" href="#">Get MRCPRO for iPhone</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap row2">
+      <div>© <span id="y"></span> MRCPRO. All rights reserved.</div>
+      <div class="links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support</a>
+        <a href="support.html#terms">Terms of Use</a>
+        <a href="mailto:emjunkibaslerazutab@gmail.com">emjunkibaslerazutab@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Privacy Policy — MRCPRO</title>
+  <meta name="description" content="MRCPRO Privacy Policy. We respect your privacy. All data is stored locally on your device. No accounts, no tracking, no servers." />
+  <meta name="theme-color" content="#090D1A" />
+  <link rel="icon" type="image/png" href="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=minimalist%20gold%20letter%20M%20logo%20on%20dark%20navy%20background%2C%20premium%20monogram&image_size=square" />
+  <style>
+    :root{
+      --bg-top:#090D1A;
+      --bg-bottom:#11182C;
+      --card:#141B2F;
+      --card-elevated:#1B233A;
+      --field:#0B101F;
+      --border:rgba(255,255,255,.07);
+      --gold:#E9C47E;
+      --gold-light:#F4D8A3;
+      --gold-dark:#CA9B4A;
+      --teal:#5FD3C6;
+      --text:#F5F1E8;
+      --text-dim:#89929B;
+      --on-gold:#291F0F;
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg,var(--bg-top),var(--bg-bottom));
+      line-height:1.65;-webkit-font-smoothing:antialiased;
+    }
+    a{color:var(--gold);text-decoration:none}
+    a:hover{color:var(--gold-light)}
+    img{max-width:100%;display:block}
+
+    .bg-glow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+    .bg-glow::before,.bg-glow::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+    .bg-glow::before{width:60vw;height:60vw;top:-20vw;right:-10vw;background:radial-gradient(circle,rgba(233,196,126,.18),transparent 60%)}
+    .bg-glow::after{width:65vw;height:65vw;bottom:-25vw;left:-20vw;background:radial-gradient(circle,rgba(95,211,198,.10),transparent 60%)}
+
+    .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+
+    nav.top{position:sticky;top:0;z-index:30;backdrop-filter:saturate(140%) blur(18px);-webkit-backdrop-filter:saturate(140%) blur(18px);background:rgba(9,13,26,.7);border-bottom:1px solid var(--border)}
+    nav.top .inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .brand .dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--gold-light),var(--gold-dark));display:grid;place-items:center;color:var(--on-gold);font-weight:900}
+    .brand b{font-size:18px}
+    .nav-links{display:flex;gap:22px}
+    .nav-links a{color:var(--text-dim);font-size:14px;font-weight:500}
+    .nav-links a:hover{color:var(--text)}
+    .cta{background:linear-gradient(135deg,var(--gold-light),var(--gold-dark));color:var(--on-gold);font-weight:700;font-size:13px;padding:10px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(233,196,126,.25)}
+    .cta:hover{color:var(--on-gold)}
+
+    header{padding:80px 0 36px;text-align:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:11px;letter-spacing:2.6px;font-weight:700;background:rgba(233,196,126,.10);border:1px solid rgba(233,196,126,.35);padding:6px 12px;border-radius:999px}
+    h1{font-size:clamp(34px,5vw,52px);margin:16px 0 8px;line-height:1.1;letter-spacing:-.02em}
+    .sub{color:var(--text-dim);max-width:560px;margin:0 auto;font-size:16px}
+    .updated{display:inline-block;margin-top:14px;color:var(--text-dim);font-size:12px;letter-spacing:1.4px;text-transform:uppercase}
+
+    main{padding:30px 0 80px}
+    .section{
+      background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+      padding:26px;margin-bottom:18px;position:relative;
+    }
+    .section .num{
+      position:absolute;top:-14px;left:22px;
+      background:linear-gradient(135deg,var(--gold-light),var(--gold-dark));
+      color:var(--on-gold);font-size:11px;font-weight:800;letter-spacing:1.6px;
+      padding:5px 10px;border-radius:999px;
+    }
+    .section h2{margin:0 0 10px;font-size:20px}
+    .section p{margin:0 0 10px;color:var(--text-dim)}
+    .section p:last-child{margin-bottom:0}
+    .section strong{color:var(--text)}
+    .section ul{padding-left:20px;margin:8px 0 0;color:var(--text-dim)}
+    .section li{margin-bottom:6px}
+
+    .contact-card{
+      background:linear-gradient(135deg,rgba(233,196,126,.16),var(--card));
+      border:1px solid rgba(233,196,126,.45);border-radius:var(--radius);
+      padding:28px;text-align:center;margin-top:30px;
+    }
+    .contact-card h2{margin:0 0 6px;font-size:22px}
+    .contact-card p{margin:0 0 10px;color:var(--text-dim)}
+    .contact-card a.email{
+      display:inline-block;font-weight:700;color:var(--gold);font-size:16px;
+      background:rgba(233,196,126,.10);padding:8px 14px;border-radius:10px;border:1px solid rgba(233,196,126,.35);
+    }
+
+    footer{padding:30px 0 60px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+    footer .row2{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+    footer .links{display:flex;gap:18px;flex-wrap:wrap}
+    footer a{color:var(--text-dim)}
+    footer a:hover{color:var(--text)}
+
+    @media (max-width:560px){.section{padding:22px}.section .num{left:16px}}
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <nav class="top">
+    <div class="wrap inner">
+      <a class="brand" href="index.html" aria-label="MRCPRO home">
+        <span class="dot">M</span>
+        <b>MRCPRO</b>
+      </a>
+      <div class="nav-links">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#privacy">Privacy</a>
+        <a href="support.html">Support</a>
+      </div>
+      <a class="cta" href="index.html#download">Get the App</a>
+    </div>
+  </nav>
+
+  <header class="wrap">
+    <span class="eyebrow">● LEGAL · PRIVACY POLICY</span>
+    <h1>Your data, your rules.</h1>
+    <p class="sub">MRCPRO is built privacy-first. This page explains exactly what data the app handles — and what it doesn't.</p>
+    <span class="updated">Last updated · January 2026</span>
+  </header>
+
+  <main class="wrap">
+
+    <div class="section">
+      <span class="num">00 · INTRODUCTION</span>
+      <h2>Our commitment</h2>
+      <p>This application <strong>(“MRCPRO”)</strong> respects your privacy and is committed to protecting your data with the highest standards of security and transparency. By design, MRCPRO stores everything on your device and does not transmit your business data to any server.</p>
+    </div>
+
+    <div class="section">
+      <span class="num">01 · DATA STORAGE</span>
+      <h2>Everything stays on your iPhone</h2>
+      <p>All products, quotes, markups and history you create are stored locally on your device. We do <strong>not</strong> upload, transmit or share your data with any remote server operated by us.</p>
+      <p>If you back up your iPhone through iCloud or a computer, your MRCPRO data may be included in those backups under your control. You can disable iCloud backup for MRCPRO at any time from iOS Settings.</p>
+    </div>
+
+    <div class="section">
+      <span class="num">02 · PERSONAL INFORMATION</span>
+      <h2>We don't collect it</h2>
+      <p>The app does not collect personal information, device identifiers, contact lists, location data or usage analytics. <strong>No account or login is required</strong> to use any feature of MRCPRO.</p>
+      <p>The only data the app writes to your device is the data you create yourself: products, quotes, currency preference and app settings.</p>
+    </div>
+
+    <div class="section">
+      <span class="num">03 · THIRD PARTIES</span>
+      <h2>No third-party tracking</h2>
+      <p>MRCPRO contains no advertising SDKs and no third-party analytics. We do not use cookies, pixels or tracking technologies inside the app.</p>
+      <p>The only external network call the app may make is opening your default mail client (via the standard <strong>mailto:</strong> URL) when you tap “Contact Support”. That request is handled entirely by your device and your email provider — MRCPRO does not see, store or forward its contents.</p>
+    </div>
+
+    <div class="section">
+      <span class="num">04 · YOUR RIGHTS</span>
+      <h2>You own your data</h2>
+      <p>You can view, edit, export or delete any product, quote or history entry from inside the app at any time. Deleting the app removes all locally stored data.</p>
+      <p>Because MRCPRO does not hold your data on our servers, there is nothing for us to retrieve, modify or delete on your behalf — your data is always in your hands.</p>
+    </div>
+
+    <div class="section">
+      <span class="num">05 · CHILDREN</span>
+      <h2>Children's privacy</h2>
+      <p>MRCPRO is intended for general audiences and does not knowingly collect any information from anyone, including children under 13.</p>
+    </div>
+
+    <div class="section">
+      <span class="num">06 · CHANGES</span>
+      <h2>Updates to this policy</h2>
+      <p>If we ever change this Privacy Policy we will update the “Last updated” date above and, where appropriate, surface a notice inside the app. Material changes will never reduce your existing privacy rights.</p>
+    </div>
+
+    <div class="contact-card">
+      <h2>Questions?</h2>
+      <p>If you have any questions about this Privacy Policy, please contact us:</p>
+      <a class="email" href="mailto:emjunkibaslerazutab@gmail.com">emjunkibaslerazutab@gmail.com</a>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="wrap row2">
+      <div>© <span id="y"></span> MRCPRO. All rights reserved.</div>
+      <div class="links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support</a>
+        <a href="support.html#terms">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
